@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GetQuizzed - Quiz Question</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box span {
+      color: white;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 400px;
+      min-width: 200px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border: 2px solid #e5e7eb;
+      border-radius: 50px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.3s;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 15px center;
+      background-size: 20px;
+    }
+
+    .search-bar input:focus {
+      border-color: #8b5cf6;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-exit {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-family: inherit;
+    }
+
+    .btn-exit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-login {
+      padding: 12px 24px;
+      background: transparent;
+      border: none;
+      color: #7c3aed;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-family: inherit;
+    }
+
+    .btn-login:hover {
+      background: #f3e8ff;
+    }
+
+    .btn-signup {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-family: inherit;
+    }
+
+    .btn-signup:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Quiz Content */
+    .quiz-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 40px;
+      gap: 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Question Section - Left Side */
+    .question-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .question-number {
+      color: rgba(255,255,255,0.7);
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .question-text {
+      color: white;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.3;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .timer {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .timer-circle {
+      width: 70px;
+      height: 70px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid white;
+    }
+
+    .timer-circle span {
+      color: white;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .timer-label {
+      color: rgba(255,255,255,0.8);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* Answers Section - Right Side */
+    .answers-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .answer-box {
+      padding: 24px 30px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .answer-box:hover {
+      transform: translateX(-10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .answer-box.answer-1 {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    }
+
+    .answer-box.answer-2 {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    }
+
+    .answer-box.answer-3 {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    .answer-box.answer-4 {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .answer-icon {
+      width: 45px;
+      height: 45px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .answer-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+
+    .answer-text {
+      flex: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: #111827;
+      color: white;
+      padding: 50px 30px;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo span {
+      color: white;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .footer-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-brand-text strong {
+      font-size: 18px;
+    }
+
+    .footer-brand-text small {
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social a {
+      width: 42px;
+      height: 42px;
+      background: #1f2937;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .footer-social a:hover {
+      background: #7c3aed;
+    }
+
+    .footer-social svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .quiz-container {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 40px;
+      }
+
+      .question-text {
+        font-size: 28px;
+        text-align: center;
+      }
+
+      .question-number {
+        text-align: center;
+      }
+
+      .timer {
+        justify-content: center;
+      }
+
+      .answers-section {
+        width: 100%;
+      }
+
+      .answer-box:hover {
+        transform: translateY(-5px);
+      }
+
+      .header-content {
+        justify-content: center;
+      }
+
+      .logo-text {
+        display: none;
+      }
+
+      .search-bar {
+        display: none;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo-box">
+          <span>Q</span>
+        </div>
+        <span class="logo-text">GetQuizzed</span>
+      </div>
+      
+      <div class="search-bar">
+        <input type="text" placeholder="Search quizzes...">
+      </div>
+      
+      <div class="header-right">
+        <a href = 'index.html' class="btn-exit">Exit Quiz</a>
+        <div class="auth-buttons">
+          <button class="btn-login">Log in</button>
+          <button class="btn-signup">Sign up</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quiz Content -->
+  <main class="quiz-container">
+    
+    <!-- Question - Left Side -->
+    <section class="question-section">
+      <p class="question-number">Question 3 of 10</p>
+      <h1 class="question-text">What is the capital city of Australia?</h1>
+      <div class="timer">
+        <div class="timer-circle">
+          <span>15</span>
+        </div>
+        <span class="timer-label">seconds remaining</span>
+      </div>
+    </section>
+
+    <!-- Answers - Right Side -->
+    <section class="answers-section">
+      <div class="answer-box answer-1">
+        <div class="answer-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12,2 15,8.5 22,9.3 17,14 18.2,21 12,17.5 5.8,21 7,14 2,9.3 9,8.5"/></svg>
+        </div>
+        <span class="answer-text">Sydney</span>
+      </div>
+
+      <div class="answer-box answer-2">
+        <div class="answer-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <span class="answer-text">Melbourne</span>
+      </div>
+
+      <div class="answer-box answer-3">
+        <div class="answer-icon">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+        </div>
+        <span class="answer-text">Canberra</span>
+      </div>
+
+      <div class="answer-box answer-4">
+        <div class="answer-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12,2 22,22 2,22"/></svg>
+        </div>
+        <span class="answer-text">Perth</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span>Q</span>
+        </div>
+        <div class="footer-brand-text">
+          <strong>GetQuizzed</strong>
+          <small>&copy; 2026 GetQuizzed. All rights reserved.</small>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Help</a>
+      </div>
+      
+      <div class="footer-social">
+        <a href="#">
+          <svg viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+        </a>
+        <a href="#">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="#">
+          <svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
